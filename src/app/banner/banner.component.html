@@ -1,4 +1,4 @@
-<section class="hero" id="top">
+<section class="hero" id="top" #hero>
     <div class="inner sw-grid">
         <h1 appReveal>Shourya<br>Sharma</h1>
 
@@ -16,10 +16,12 @@
             </div>
         </div>
 
-        <figure class="toy">
-            <canvas #canvas role="img"
-                aria-label="A hanging cloth simulation. Drag a pointer or finger across it to ripple the fabric."></canvas>
-            <figcaption>Drag across the cloth. A small soft-body simulation.</figcaption>
-        </figure>
+        <p class="hint">
+            <span class="fine">Move your cursor through the curtain.</span>
+            <span class="coarse">Tap the curtain.</span>
+        </p>
     </div>
+
+    <!-- Drawn above the text: its blend mode flips the text colour wherever the fabric passes over it. -->
+    <canvas #canvas class="curtain" aria-hidden="true"></canvas>
 </section>

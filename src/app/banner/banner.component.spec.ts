@@ -11,7 +11,7 @@ describe('BannerComponent', () => {
     fixture.detectChanges();
   });
 
-  it('renders the name, a contact link and the cloth canvas', () => {
+  it('renders the name, a contact link and the curtain canvas', () => {
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('h1')?.textContent).toContain('Sharma');
     expect(el.querySelector('a[href="#contact"]')).toBeTruthy();
@@ -34,6 +34,19 @@ describe('cloth simulation', () => {
 
     cloth.nodes.filter((n) => n.pinned).forEach((n, i) => expect(n).toEqual(jasmine.objectContaining(pinned[i])));
     expect(lowest.y).toBeGreaterThan(startY);
+    expect(cloth.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y))).toBeTrue();
+  });
+
+  it('wind sways the bottom edge sideways and never moves pins', () => {
+    const cloth = createCloth(12, 8, 330, 220);
+    const topBefore = cloth.nodes.slice(0, 12).map((n) => n.x);
+    const bottom = cloth.nodes[cloth.nodes.length - 6];
+    const startX = bottom.x;
+
+    for (let i = 0; i < 180; i++) stepCloth(cloth, 1 / 60, { amp: 110, time: i / 60 });
+
+    expect(Math.abs(bottom.x - startX)).toBeGreaterThan(0.1);
+    cloth.nodes.slice(0, 12).filter((n) => n.pinned).forEach((n) => expect(topBefore).toContain(n.x));
     expect(cloth.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y))).toBeTrue();
   });
 });

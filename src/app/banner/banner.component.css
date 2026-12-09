@@ -4,6 +4,8 @@
 }
 
 .hero {
+    position: relative;
+    isolation: isolate; /* the curtain blends with the hero's own content only */
     display: flex;
     align-items: flex-end;
     min-height: 100vh;
@@ -12,15 +14,29 @@
     padding-bottom: clamp(2rem, 6vh, 4rem);
     background: var(--sw-paper);
     color: var(--sw-ink);
+    overflow: hidden;
+}
+
+/* The curtain covers the whole hero but ignores the pointer, so links underneath stay clickable.
+   `difference` over pale paper gives dark cloth; over black text it gives light text. */
+.curtain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: difference;
 }
 
 .inner {
+    position: relative;
     width: 100%;
     row-gap: 2rem;
     align-items: end;
 }
 
-/* Phone / narrow: everything stacks in one column, so nothing can overlap the name. */
+/* Phone / narrow: everything stacks in one column. */
 .inner > * { grid-column: 1 / -1; min-width: 0; }
 
 h1 {
@@ -73,29 +89,16 @@ h1 {
 
 .secondary:hover { color: var(--sw-signal); }
 
-/* The toy: a bordered panel that is always the width of its column, never wider than the screen. */
-.toy { margin: 0; }
-
-canvas {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border: 1px solid var(--sw-ink);
-    /* Vertical swipes still scroll the page; taps and sideways drags reach the cloth. */
-    touch-action: pan-y;
-    cursor: crosshair;
+.hint { font-size: 0.875rem; color: var(--sw-mute); }
+.coarse { display: none; }
+@media (hover: none) {
+    .fine { display: none; }
+    .coarse { display: inline; }
 }
 
-figcaption {
-    margin-top: 0.6rem;
-    font-size: 0.875rem;
-    color: var(--sw-mute);
-}
-
-/* Desktop: text on the left, cloth panel on the right, both below the name. */
+/* Desktop: text on the left, hint bottom-right. */
 :host(.pc) .text { grid-column: 1 / span 5; }
-:host(.pc) .toy { grid-column: 8 / span 5; }
-:host(.pc) canvas { aspect-ratio: 16 / 10; }
+:host(.pc) .hint { grid-column: 8 / span 5; text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
     .primary { transition: none; }
