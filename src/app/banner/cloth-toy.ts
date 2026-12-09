@@ -130,8 +130,9 @@ export function stepCloth(cloth: Cloth, dt: number, wind?: Wind): void {
  * opaque than stretched fabric, which gives the cloth some depth.
  *
  * Moving a pointer brushes the cloth along; a tap pokes it outward. Listeners are on `pointerTarget`
- * (not the canvas, which ignores the pointer so links underneath stay clickable). With reduced
- * motion it draws one settled, non-interactive frame.
+ * (not the canvas, which ignores the pointer so links underneath stay clickable). On phones the
+ * target should use `touch-action: pan-y`: sideways finger drags then reach the cloth while
+ * vertical drags still scroll the page. With reduced motion it draws one settled, non-interactive frame.
  *
  * Example: `const toy = createClothToy(canvas, heroElement, false); ... toy.dispose();`
  */
@@ -238,8 +239,16 @@ export function createClothToy(canvas: HTMLCanvasElement, pointerTarget: HTMLEle
     }
   };
 
-  /** A tap or click pushes nodes within 90px away from that point. */
+  /**
+   * A tap or click pushes nodes away from that point: within 90px with a mouse, and within 130px
+   * and about twice as hard with a finger, because a tap is the only quick gesture a phone gets.
+   *
+   * Example: a finger tap 40px from a node pushes it about (1 - 40/130) * 32 = 22px outward.
+   */
   const onDown = (e: PointerEvent): void => {
+    const touch = e.pointerType === 'touch';
+    const radius = touch ? 130 : 90;
+    const strength = touch ? 32 : 16;
     const p = local(e);
     pointer.x = p.x;
     pointer.y = p.y;
@@ -249,8 +258,8 @@ export function createClothToy(canvas: HTMLCanvasElement, pointerTarget: HTMLEle
       const dx = n.x - p.x;
       const dy = n.y - p.y;
       const d = Math.hypot(dx, dy) || 1;
-      if (d < 90) {
-        const f = (1 - d / 90) * 16;
+      if (d < radius) {
+        const f = (1 - d / radius) * strength;
         n.x += (dx / d) * f;
         n.y += (dy / d) * f;
       }
