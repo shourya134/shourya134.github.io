@@ -1,4 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
+/* Self-hosted variable font for the Swiss redesign (old Google import is removed in the final polish step). */
+@import '@fontsource-variable/instrument-sans';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 * {
@@ -283,4 +285,38 @@ h1::after {
 
 .slide-in-right {
     animation: slideInRight 0.6s ease-out forwards;
+}
+/* ------------------------------------------------------------------
+   Swiss editorial design tokens (new `--sw-` prefix so the old theme
+   keeps working while components are migrated one at a time).
+   ------------------------------------------------------------------ */
+:root {
+    --sw-paper: #EFEFEC;   /* page background */
+    --sw-ink: #000000;     /* text and rules */
+    --sw-mute: #77776F;    /* secondary text (4.5:1 on paper) */
+    --sw-signal: #FF3B00;  /* the single accent colour */
+
+    --sw-font: 'Instrument Sans Variable', system-ui, sans-serif;
+
+    /* Fluid type scale: min at 360px wide, max at 1440px wide */
+    --sw-step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --sw-step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+    --sw-step-2: clamp(2rem, 1.4rem + 2.8vw, 4rem);
+    --sw-step-3: clamp(3.5rem, 1.5rem + 9vw, 10rem);
+
+    /* 12-column grid shared by every section */
+    --sw-gutter: clamp(1rem, 2vw, 2rem);
+    --sw-margin: clamp(1.25rem, 4vw, 4rem);
+}
+
+.sw-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--sw-gutter);
+    padding-inline: var(--sw-margin);
+}
+
+:focus-visible {
+    outline: 2px solid var(--sw-signal);
+    outline-offset: 3px;
 }
