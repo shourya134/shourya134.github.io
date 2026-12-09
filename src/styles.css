@@ -306,9 +306,18 @@ h1::after {
     --sw-step-2: clamp(2rem, 1.4rem + 2.8vw, 4rem);
     --sw-step-3: clamp(3.5rem, 1.5rem + 9vw, 10rem);
 
+    /* Nav bar height: 7% of the viewport height, kept between 56px and 80px */
+    --sw-nav-h: clamp(3.5rem, 7vh, 5rem);
+
     /* 12-column grid shared by every section */
     --sw-gutter: clamp(1rem, 2vw, 2rem);
     --sw-margin: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Anchored sections stop below the fixed nav (nav height + 2% of viewport height of breathing room).
+   Lenis reads scroll-margin-top, so smooth scrolling lands in the same place as native anchors. */
+[id] {
+    scroll-margin-top: calc(var(--sw-nav-h) + 2vh);
 }
 
 .sw-grid {

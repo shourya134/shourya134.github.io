@@ -1,231 +1,94 @@
 :host {
     display: block;
-    padding: 6rem 2rem 4rem;
-    padding-top: 12%;
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-    min-height: 90vh;
-    width: 100%;
+    font-family: var(--sw-font);
 }
 
-.container {
+.hero {
+    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    align-items: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: var(--sw-nav-h);
+    padding-bottom: clamp(2rem, 8vh, 6rem);
+    background: var(--sw-paper);
+    color: var(--sw-ink);
+    overflow: hidden;
+}
+
+/* The point cloud fills the hero behind the text and fades in once it is ready. */
+.scene {
+    position: absolute;
+    inset: var(--sw-nav-h) 0 0 0;
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    height: calc(100% - var(--sw-nav-h));
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    pointer-events: none;
 }
 
-.intro {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 0 1rem;
+.scene.ready { opacity: 1; }
+
+.copy {
+    position: relative;
     width: 100%;
-    text-align: center;
+    row-gap: 1.5rem;
 }
 
-.greeting {
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.7);
-    font-family: 'Segoe UI', sans-serif;
-    font-weight: 400;
-}
+.copy > * { grid-column: 1 / -1; }
 
-.name {
-    margin: 0;
-    padding: 0;
-}
-
-.name h1 {
-    font-size: 3.5rem;
-    color: white;
+h1 {
+    font-size: var(--sw-step-3);
     font-weight: 700;
-    margin: 0;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-    font-family: 'Segoe UI', 'Roboto', sans-serif;
-}
-
-.roles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    margin-bottom: 0.5rem;
 }
 
 .role {
-    color: var(--white);
-    font-weight: 600;
-    font-family: 'Segoe UI', sans-serif;
-    letter-spacing: 0.3px;
-}
-
-.separator {
-    color: rgba(255, 255, 255, 0.25);
-    font-size: 1.2rem;
-}
-
-.about-content {
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.main-statement,
-.expertise-statement {
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.8;
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    font-weight: 300;
-    text-align: center;
-}
-
-.expertise-statement {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.interests-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.interests-label {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--sw-step-1);
     font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-.interests-tags {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.interest-tag {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.75);
-    padding: 0.5rem 1.25rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 400;
-    transition: all 0.3s ease;
-}
-
-.cta-buttons {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.btn-primary,
-.btn-secondary {
-    padding: 0.85rem 2rem;
-    border-radius: 4px;
-    text-decoration: none;
-    font-family: 'Segoe UI', sans-serif;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-    display: inline-block;
-}
-
-.btn-primary {
-    background-color: var(--white);
-    color: var(--bg-primary);
-    border: 2px solid var(--white);
-}
-
-.btn-secondary {
-    background-color: transparent;
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-}
-
-/* PC */
-
-:host.pc {
-    padding: 8rem 4rem 6rem;
-    padding-top: 8%;
-    min-height: 95vh;
+    letter-spacing: -0.01em;
+    max-width: 24ch;
 }
 
 .intro {
-    max-width: 1000px;
-    margin: 0 auto;
+    font-size: var(--sw-step-0);
+    line-height: 1.55;
+    max-width: 46ch;
+    color: var(--sw-mute);
 }
 
-:host.pc .greeting {
-    font-size: 1.3rem;
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
 }
 
-:host.pc .name h1 {
-    font-size: 5rem;
-    letter-spacing: -1px;
+.links a { font-size: var(--sw-step-0); font-weight: 500; color: inherit; }
+
+.primary {
+    padding: 0.85rem 1.5rem;
+    background: var(--sw-ink);
+    color: var(--sw-paper) !important;
+    text-decoration: none;
+    transition: background 0.2s;
 }
 
-:host.pc .roles {
-    font-size: 1.2rem;
+.primary:hover { background: var(--sw-signal); }
+
+.secondary {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
 }
 
-:host.pc .main-statement {
-    font-size: 1.2rem;
-}
+.secondary:hover { color: var(--sw-signal); }
 
-:host.pc .expertise-statement {
-    font-size: 1.1rem;
-}
+:host(.pc) .role { grid-column: 1 / span 5; }
+:host(.pc) .intro { grid-column: 1 / span 5; }
 
-:host.pc .interests-section {
-    flex-direction: row;
-    gap: 1rem;
-    justify-content: center;
-}
-
-:host.pc .interest-tag {
-    font-size: 0.95rem;
-}
-
-:host.pc .interest-tag:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: var(--white);
-    color: var(--white);
-    transform: translateY(-2px);
-}
-
-:host.pc .cta-buttons {
-    margin-top: 2rem;
-}
-
-:host.pc .btn-primary:hover {
-    background-color: transparent;
-    color: var(--white);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
-}
-
-:host.pc .btn-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: white;
-    transform: translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+    .scene, .primary { transition: none; }
 }

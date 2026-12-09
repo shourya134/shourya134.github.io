@@ -47,6 +47,18 @@ export class ScrollService {
   }
 
   /**
+   * Freezes or resumes page scrolling (used while a full-screen menu is open).
+   * `body { overflow: hidden }` alone does not stop Lenis, so we pause Lenis and lock the body.
+   *
+   * Example: `scroll.setPaused(true)` when the menu opens, `scroll.setPaused(false)` when it closes.
+   */
+  setPaused(paused: boolean): void {
+    if (paused) this.lenis?.stop();
+    else this.lenis?.start();
+    document.body.style.overflow = paused ? 'hidden' : '';
+  }
+
+  /**
    * Scrolls to an element or `#id` selector, smoothly when Lenis is running and instantly otherwise.
    *
    * Example: `scroll.scrollTo('#contact')`.

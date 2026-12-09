@@ -5,8 +5,8 @@ The site is an Angular 15 single-page portfolio (stacked components, no routing,
 
 ## Progress
 - [x] Step 0: dependencies, router removal, spec fix, design tokens
-- [ ] Step 1: `ScrollService` + `reveal` directive
-- [ ] Step 2: `NavMenuComponent`
+- [x] Step 1: `ScrollService` + `reveal` directive
+- [x] Step 2: `NavMenuComponent`
 - [ ] Step 3: `BannerComponent` (3D hero)
 - [ ] Step 4: `PersonalInfoComponent` (about)
 - [ ] Step 5: `SkillsComponent`
