@@ -1,20 +1,21 @@
-<div class="container" id="education">
-    <h1>Education</h1>
+<section class="sw-section" id="education">
+    <div class="sw-grid">
+        <h2 class="sw-title">Education</h2>
 
-    <section *ngFor="let education of educationList">
-        <div class="education-header">
-            <div class="education-info">
-                <h2>{{education.institute}}</h2>
-                <h3>{{education.course}}</h3>
-                <p class="location">{{education.duration}}</p>
-            </div>
-        </div>
+        <div class="sw-body list">
+            <article class="entry" *ngFor="let education of educationList">
+                <p class="where sw-mute">{{ education.location }}</p>
 
-        <div class="courses-section" *ngIf="education.courses && education.courses.length > 0">
-            <h4>Relevant Coursework</h4>
-            <div class="courses-grid">
-                <span *ngFor="let course of education.courses" class="course-tag">{{course}}</span>
-            </div>
+                <div class="what">
+                    <h3>{{ education.institute }}</h3>
+                    <p class="course">{{ education.course }}</p>
+
+                    <p class="coursework" *ngIf="education.courses?.length">
+                        <span class="label">Relevant coursework:</span>
+                        {{ education.courses!.join(', ') }}
+                    </p>
+                </div>
+            </article>
         </div>
-    </section>
-</div>
+    </div>
+</section>

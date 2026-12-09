@@ -56,14 +56,16 @@ ng generate directive|pipe|service|class|guard|interface|enum|module
 The app uses a **single-page, component-based architecture** with all sections rendered on one page via `app.component.html`. There is no routing configured - the entire portfolio is displayed as a vertical stack of components.
 
 **Component Layout** (in order of appearance):
-1. `NavMenuComponent` - Navigation menu
-2. `BannerComponent` - Hero/banner section
-3. `PersonalInfoComponent` - Personal information
-4. `EducationComponent` - Education history
-5. `SkillsComponent` - Technical skills
-6. `ProjectsComponent` - Project showcase
-7. `WorkExpComponent` - Work experience
-8. `ContactComponent` - Contact information
+1. `NavMenuComponent` - Fixed solid nav bar with scroll-spy underline and a mobile overlay menu
+2. `BannerComponent` - Hero (`#top`) with the interactive cloth simulation (`cloth-toy.ts`)
+3. `PersonalInfoComponent` - About (`#about`)
+4. `SkillsComponent` - Grouped skills (`#skills`)
+5. `WorkExpComponent` - Work experience (`#wrk-exp`)
+6. `ProjectsComponent` - Expandable project rows (`#projects`)
+7. `EducationComponent` - Education (`#education`)
+8. `ContactComponent` - Contact and footer (`#contact`)
+
+The nav links follow the same order as the page. Design direction and progress are tracked in `REDESIGN_PLAN.md`.
 
 All components are declared in `app.module.ts` and composed in `app.component.html`.
 
@@ -72,8 +74,8 @@ All components are declared in `app.module.ts` and composed in `app.component.ht
 The app implements a **custom responsive directive** (`ResponsiveDirective`) that uses Angular CDK's BreakpointObserver:
 
 - Applied to all main components via `appResponsive` attribute
-- Observes two breakpoints: `HandsetPortrait` and `WebLandscape`
-- Dynamically adds/removes `pc` CSS class based on viewport
+- Observes one query, `(min-width: 900px)` (the CDK's `WebLandscape` starts at 1280px, too wide for many laptop windows)
+- Toggles the `pc` CSS class on the host: present at 900px and wider, absent below
 - Allows components to style differently for mobile vs desktop
 
 When modifying components, ensure responsive behavior is preserved by:
@@ -85,7 +87,10 @@ When modifying components, ensure responsive behavior is preserved by:
 
 - **Angular 15.1** with TypeScript 4.9
 - **Angular CDK 15.1** for layout utilities (BreakpointObserver)
-- **Boxicons** for iconography
+- **GSAP + ScrollTrigger** for scroll-driven motion, **Lenis** for smooth scrolling (both wired in `ScrollService`, outside `NgZone`)
+- **Instrument Sans** variable font, self-hosted through `@fontsource-variable/instrument-sans`
+- No icon library: the design uses text only
+- Design tokens (`--sw-*` colours, type scale, 12-column grid, nav height) live in `src/styles.css`; sections share the `.sw-section` / `.sw-grid` classes
 - **Strict TypeScript** mode enabled
 - **Karma + Jasmine** for testing
 
@@ -94,5 +99,14 @@ When modifying components, ensure responsive behavior is preserved by:
 - **Output directory**: `docs/` (GitHub Pages compatible)
 - **Production budgets**:
   - Initial bundle: 500kb warning, 1mb error
-  - Component styles: 2kb warning, 4kb error
+  - Component styles: 10kb warning, 15kb error
 - **Development mode**: Includes source maps, no optimization
+
+## Code conventions
+
+- Every function has a short docstring (what it does, which part of the code produces the result, an example). Complex functions also get inline comments and a worked example.
+- Frame loops and observers run outside `NgZone` (`runOutsideAngular`); honour `prefers-reduced-motion` through `ScrollService.reducedMotion`.
+
+## Testing note
+
+`ng test` needs a Chromium browser. If Chrome is not installed, point Karma at Edge: `CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" ng test --watch=false --browsers=ChromeHeadless`.

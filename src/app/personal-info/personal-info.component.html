@@ -1,19 +1,19 @@
-<div class="container">
-    <h1 class="title">
-        <span>Personal Information</span>
-    </h1>
+<section class="sw-section" id="about">
+    <div class="sw-grid">
+        <h2 class="sw-title">About</h2>
 
-    <table>
-        <tbody>
-            <tr *ngFor="let row of myData">
-                <td *ngFor="let col of row">{{col}}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <section>
-        <p *ngFor="let sentence of aboutMe">
-            {{sentence}}
-        </p>
-    </section>
-</div>
+        <div class="sw-body about">
+            <p class="lead">
+                I'm passionate about pushing the boundaries of AI governance and building intelligent systems.
+                I analyze complex datasets, develop machine learning models that learn from training data,
+                and build scalable web applications that solve real-world problems.
+            </p>
+            <p>
+                Right now I lead research in generative AI governance: detecting LLM jailbreak attacks and
+                adding safety guardrails to RAG pipelines. I also like engineering physics-based solutions
+                that mimic real-life scenarios, so get in touch if you're building a physics engine.
+            </p>
+            <p class="sw-mute">Away from the keyboard: basketball, anime and running.</p>
+        </div>
+    </div>
+</section>

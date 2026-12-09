@@ -1,10 +1,4 @@
 :host {
     display: block;
-    background-color: var(--bg-primary);
-    overflow-x: hidden;
-}
-
-:host.pc .container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    background-color: var(--sw-paper);
 }

@@ -24,8 +24,8 @@ export class NavMenuComponent implements AfterViewInit, OnDestroy {
   ];
 
   isMenuOpen = false;
-  /** Id of the section currently in view; drives the underline when nothing is hovered. */
-  activeId = this.links[0].id;
+  /** Id of the section currently in view ('' while the hero is showing); drives the underline when nothing is hovered. */
+  activeId = '';
   /** Underline position in px, relative to the link list (CSS variables --x and --w). */
   indicator = { x: 0, w: 0 };
 
@@ -48,30 +48,33 @@ export class NavMenuComponent implements AfterViewInit, OnDestroy {
       this.observer = new IntersectionObserver(
         (entries) => {
           const hit = entries.find((e) => e.isIntersecting);
-          if (hit && hit.target.id !== this.activeId) {
+          const id = hit?.target.id === 'top' ? '' : hit?.target.id;
+          if (hit && id !== undefined && id !== this.activeId) {
             this.zone.run(() => {
-              this.activeId = hit.target.id;
+              this.activeId = id;
               this.moveIndicator(this.activeId);
             });
           }
         },
         { rootMargin: '-40% 0px -59% 0px' },
       );
-      this.links.forEach((l) => {
-        const section = document.getElementById(l.id);
+      // The hero ('top') is observed too, so scrolling back up clears the highlight.
+      ['top', ...this.links.map((l) => l.id)].forEach((id) => {
+        const section = document.getElementById(id);
         if (section) this.observer!.observe(section);
       });
     });
   }
 
   /**
-   * Slides the underline under the link for the given section id.
+   * Slides the underline under the link for the given section id, or hides it for an unknown id.
    *
-   * Example: `moveIndicator('projects')` sets `indicator` to that link's left offset and width.
+   * Example: `moveIndicator('projects')` sets `indicator` to that link's left offset and width;
+   * `moveIndicator('')` (hero showing) collapses it to zero width.
    */
   moveIndicator(id: string): void {
     const link = this.desktopLinks?.toArray()[this.links.findIndex((l) => l.id === id)]?.nativeElement;
-    if (link) this.indicator = { x: link.offsetLeft, w: link.offsetWidth };
+    this.indicator = link ? { x: link.offsetLeft, w: link.offsetWidth } : { x: this.indicator.x, w: 0 };
   }
 
   /** Opens or closes the mobile menu and freezes page scroll while it is open. */

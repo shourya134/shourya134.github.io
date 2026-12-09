@@ -1,27 +1,18 @@
-<div class="container" id="projects">
-    <h1>Featured Projects</h1>
-    <div class="projects-grid">
-        <div class="project-card" *ngFor="let project of projects; let i = index"
-            [style.animation-delay]="i * 0.15 + 's'">
-            <div class="project-header">
-                <div class="project-icon">
-                    <i class='bx' [ngClass]="project.icon"></i>
-                </div>
-                <div class="project-number">{{i + 1 < 10 ? '0' + (i + 1) : i + 1}}</div>
-                </div>
-                <h2 class="project-title">{{project.title}}</h2>
-                <div class="tech-tags">
-                    <span class="tech-tag" *ngFor="let tech of getTechnologies(project.technologies)">{{tech}}</span>
-                </div>
-                <ul class="project-description">
-                    <li *ngFor="let desc of project.description">{{desc}}</li>
+<section class="sw-section" id="projects">
+    <div class="sw-grid">
+        <h2 class="sw-title">Projects</h2>
+
+        <div class="sw-body list">
+            <!-- Native <details>: keyboard and screen-reader friendly, no JavaScript needed. -->
+            <details class="project" *ngFor="let project of projects">
+                <summary>
+                    <span class="name">{{ project.title }}</span>
+                    <span class="tech sw-mute">{{ getTechnologies(project.technologies).join(', ') }}</span>
+                </summary>
+                <ul class="points">
+                    <li *ngFor="let line of project.description">{{ line }}</li>
                 </ul>
-                <div class="project-footer">
-                    <div class="project-stat">
-                        <i class='bx bx-code-block'></i>
-                        <span>{{project.description.length}} features</span>
-                    </div>
-                </div>
-            </div>
+            </details>
         </div>
     </div>
+</section>

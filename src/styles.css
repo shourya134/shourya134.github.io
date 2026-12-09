@@ -1,301 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
-/* Self-hosted variable font for the Swiss redesign (old Google import is removed in the final polish step). */
+/* Global styles: reset, Swiss editorial design tokens, and the few classes every section shares. */
 @import '@fontsource-variable/instrument-sans';
 /* Lenis required rules (scroll container behaviour). */
 @import 'lenis/dist/lenis.css';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
-* {
-    margin: 0;
-    box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
 
-:root {
-    /* Primary Colors */
-    --primary-gradient-start: #FFFFFF;
-    --primary-gradient-end: #E5E7EB;
-    --accent-cyan: #FFFFFF;
-    --accent-purple: #9CA3AF;
-
-    /* Legacy colors updated to mono */
-    --green: #FFFFFF;
-    --green-light: #F3F4F6;
-
-    /* Neutral Colors */
-    --white: #FFFFFF;
-    --gray-50: #F9FAFB;
-    --gray-100: #F3F4F6;
-    --gray-200: #E5E7EB;
-    --gray-300: #D1D5DB;
-    --gray-400: #9CA3AF;
-    --gray-500: #6B7280;
-    --gray-600: #4B5563;
-    --gray-700: #374151;
-    --gray-800: #1F2937;
-    --gray-900: #111827;
-
-    /* Legacy gray colors */
-    --gray-light: #9CA3AF;
-    --dark-gray: #1F2937;
-    --black: #0A0E1A;
-    --grey: #374151;
-
-    /* Background Colors */
-    --bg-primary: #000000;
-    --bg-secondary: #0a0a0a;
-    --bg-card: rgba(255, 255, 255, 0.03);
-    --bg-card-hover: rgba(255, 255, 255, 0.06);
-
-    /* Glassmorphism */
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --glass-shadow: rgba(0, 0, 0, 0.1);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    --shadow-glow: 0 0 20px rgba(255, 255, 255, 0.1);
-    --shadow-glow-purple: 0 0 20px rgba(255, 255, 255, 0.05);
-
-    /* Spacing */
-    --spacing-xs: 0.25rem;
-    --spacing-sm: 0.5rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 1.5rem;
-    --spacing-xl: 2rem;
-    --spacing-2xl: 3rem;
-    --spacing-3xl: 4rem;
-
-    /* Border Radius */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.5rem;
-    --radius-full: 9999px;
-
-    /* Transitions */
-    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-/* Base Styles */
-html {
-    scroll-padding-top: 10%;
-    scroll-behavior: smooth;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-    color: var(--white);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-}
-
-.container {
-    margin: 0 auto;
-    max-width: 100%;
-}
-
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: 'Poppins', 'Inter', sans-serif;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-}
-
-h1 {
-    padding: var(--spacing-md) 0;
-    text-align: center;
-    letter-spacing: -0.02em;
-    color: var(--white);
-    font-size: clamp(2rem, 5vw, 3rem);
-    background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    position: relative;
-}
-
-h1::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary-gradient-start), var(--primary-gradient-end));
-    border-radius: var(--radius-full);
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-    display: none;
-    width: 0;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: transparent;
-}
-
-/* Selection */
-::selection {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: var(--white);
-}
-
-::-moz-selection {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: var(--white);
-}
-
-/* Utility Classes */
-.gradient-text {
-    background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
-}
-
-.hover-lift {
-    transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.hover-lift:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-2xl), var(--shadow-glow);
-}
-
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.7;
-    }
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-.fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-}
-
-.fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-}
-
-.slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
-}
-
-.slide-in-right {
-    animation: slideInRight 0.6s ease-out forwards;
-}
-/* ------------------------------------------------------------------
-   Swiss editorial design tokens (new `--sw-` prefix so the old theme
-   keeps working while components are migrated one at a time).
-   ------------------------------------------------------------------ */
 :root {
     --sw-paper: #EFEFEC;   /* page background */
     --sw-ink: #000000;     /* text and rules */
-    --sw-mute: #77776F;    /* secondary text (4.5:1 on paper) */
+    --sw-mute: #66665F;    /* secondary text (5.2:1 on paper) */
     --sw-signal: #FF3B00;  /* the single accent colour */
 
     --sw-font: 'Instrument Sans Variable', system-ui, sans-serif;
@@ -314,10 +28,31 @@ h1::after {
     --sw-margin: clamp(1.25rem, 4vw, 4rem);
 }
 
-/* Anchored sections stop below the fixed nav (nav height + 2% of viewport height of breathing room).
-   Lenis reads scroll-margin-top, so smooth scrolling lands in the same place as native anchors. */
+body {
+    font-family: var(--sw-font);
+    background: var(--sw-paper);
+    color: var(--sw-ink);
+    line-height: 1.5;
+    overflow-x: clip; /* clip (not hidden) so position: sticky keeps working */
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { line-height: 1.1; letter-spacing: -0.03em; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+::selection { background: var(--sw-signal); color: var(--sw-paper); }
+
+:focus-visible {
+    outline: 2px solid var(--sw-signal);
+    outline-offset: 3px;
+}
+
+/* Anchored sections stop flush under the fixed nav. The 1px overlap hides the section's own top rule
+   beneath the nav's bottom rule, so they read as one line. Lenis reads scroll-margin-top, so smooth
+   scrolling lands in the same place as native anchors. */
 [id] {
-    scroll-margin-top: calc(var(--sw-nav-h) + 2vh);
+    scroll-margin-top: calc(var(--sw-nav-h) - 1px);
 }
 
 .sw-grid {
@@ -327,7 +62,35 @@ h1::after {
     padding-inline: var(--sw-margin);
 }
 
-:focus-visible {
-    outline: 2px solid var(--sw-signal);
-    outline-offset: 3px;
+/* ---- Content sections (About, Skills, Work, Projects, Education) ---- */
+.sw-section {
+    padding-block: clamp(4rem, 12vh, 9rem);
+    border-top: 1px solid var(--sw-ink);
+    background: var(--sw-paper);
+    color: var(--sw-ink);
+}
+
+.sw-section .sw-grid { row-gap: 2.5rem; align-items: start; }
+.sw-section .sw-grid > * { grid-column: 1 / -1; min-width: 0; }
+
+.sw-title {
+    font-size: var(--sw-step-2);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+/* Desktop (host has the `pc` class): title stays pinned on the left while the body scrolls. */
+.pc .sw-section .sw-title {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--sw-nav-h) + 2rem);
+}
+.pc .sw-section .sw-body { grid-column: 5 / span 8; }
+
+/* Muted small text and the inline "label: value" pattern */
+.sw-mute { color: var(--sw-mute); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

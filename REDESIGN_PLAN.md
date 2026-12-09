@@ -1,30 +1,38 @@
-# Portfolio modernization: Swiss editorial + one light 3D hero
+# Portfolio modernization: Swiss editorial + one interactive physics toy in the hero
 
 ## Context
-The site is an Angular 15 single-page portfolio (stacked components, no routing, `docs/` output for GitHub Pages). Goal: a more interactive but professional look. Chosen direction: **Swiss editorial** (strict grid, one typeface, 2-3 colours, restrained motion) with **one lightweight 3D hero**. Hosted on GitHub Pages (static only, `docs/` output).
+The site is an Angular 15 single-page portfolio (stacked components, no routing, `docs/` output for GitHub Pages). Goal: a more interactive but professional look. Chosen direction: **Swiss editorial** (strict grid, one typeface, 2-3 colours, restrained motion) with **one interactive 2D physics toy (a hanging cloth) in the hero**. (Changed from a 3D point cloud: it was heavy, overlapped the name and did not fit phone screens.) Hosted on GitHub Pages (static only, `docs/` output).
 
 ## Progress
 - [x] Step 0: dependencies, router removal, spec fix, design tokens
 - [x] Step 1: `ScrollService` + `reveal` directive
 - [x] Step 2: `NavMenuComponent`
-- [ ] Step 3: `BannerComponent` (3D hero)
-- [ ] Step 4: `PersonalInfoComponent` (about)
-- [ ] Step 5: `SkillsComponent`
-- [ ] Step 6: `ProjectsComponent`
-- [ ] Step 7: `WorkExpComponent` and `EducationComponent`
-- [ ] Step 8: `ContactComponent` and footer
-- [ ] Step 9: polish, remove `boxicons` and the Google Fonts import, deploy
+- [x] Step 3: `BannerComponent` (hero + cloth toy)
+- [x] Step 4: `PersonalInfoComponent` (about)
+- [x] Step 5: `SkillsComponent`
+- [x] Step 6: `ProjectsComponent`
+- [x] Step 7: `WorkExpComponent` and `EducationComponent`
+- [x] Step 8: `ContactComponent` and footer
+- [x] Step 9: polish, remove `boxicons` and the Google Fonts import
+- [ ] Deploy: rebuild `docs/` (`ng build`) and push, or `ng deploy`
+
+## Open items
+- Cloth simulation needs tuning (feel, how far it hangs in the panel, visuals). Parked by request.
+- `src/assets/favicon.png` is 201 KB; `profil_pic-removebg-preview.png`, `image.jpg` and `newng.jpg` are unused. Resize or delete.
+- Check the project descriptions: "Implemented a bank teller" still describes an NBA betting suggestion system.
+- Lighthouse and a real-phone check have not been run.
+- Education and work entries have no verified dates beyond what was already on the site.
 
 ## Dependency changes
 Added (done in step 0)
 - `gsap`: scroll reveals, text reveals, hero timeline (ScrollTrigger ships in the same package).
 - `lenis`: smooth scroll, wired manually in a service (no Angular wrapper).
-- `three@0.160.0` + `@types/three@0.160.0`: hero only, pinned for TypeScript 4.9. Named imports only, lazy-loaded chunk.
+- ~~`three`~~: added, then removed again when the 3D hero was replaced by a canvas 2D cloth simulation (no library).
 - `@fontsource-variable/instrument-sans`: one self-hosted variable font.
 
 Removed
 - Done: `@angular/router`, `@angular/animations`, `app-routing.module.ts`.
-- Pending (step 9): `boxicons`, replaced by inline SVGs once every component is migrated.
+- Done: `boxicons`. The redesign uses no icons (text only), so no SVG replacements were needed.
 
 Kept: `@angular/cdk` (BreakpointObserver for `ResponsiveDirective`), `angular-cli-ghpages`, Karma/Jasmine.
 
@@ -47,9 +55,9 @@ Kept: `@angular/cdk` (BreakpointObserver for `ResponsiveDirective`), `angular-cl
 
 ## Constraints and risks
 - Local Node is v24 while Angular CLI 15.1 supports 14/16/18. The baseline `ng build` works on v24. If that changes, use Node 18.
-- Bundle budget: initial 500kb warn / 1mb error (`angular.json`). The Three.js hero loads as a lazy chunk after first paint. One `BufferGeometry` plus a simple material, no models or textures.
-- Run GSAP, Lenis and Three loops with `NgZone.runOutsideAngular`.
-- Honour `prefers-reduced-motion` (skip Lenis and 3D animation, show a static fallback). Provide a no-WebGL fallback.
+- Bundle budget: initial 500kb warn / 1mb error (`angular.json`). The cloth toy is plain canvas 2D, about 5 kB, no library.
+- Run GSAP, Lenis and the cloth loop with `NgZone.runOutsideAngular`.
+- Honour `prefers-reduced-motion` (skip Lenis; the cloth renders one still frame).
 - GitHub Pages: keep `<base href>` correct; assets use relative paths.
 - Keep the `appResponsive` / `pc` class contract from `CLAUDE.md`.
 - `docs/` is not rebuilt during development. Only `ng build` or `ng deploy` updates the live site.
@@ -58,7 +66,7 @@ Kept: `@angular/cdk` (BreakpointObserver for `ResponsiveDirective`), `angular-cl
 0. Baseline, dependencies, tokens. Done.
 1. Foundation: `ScrollService` (Lenis + GSAP ticker sync, outside zone) and a `reveal` directive for text and section reveals.
 2. `NavMenuComponent`: fixed bar with sliding-highlight hover and active-section tracking.
-3. `BannerComponent`: hero with the lazy-loaded 3D object (the one bold moment) and typographic name and title.
+3. `BannerComponent`: hero with the cloth toy in its own bordered panel (the one bold moment) and a typographic name. The panel stacks below the text on phones and uses `touch-action: pan-y` so page scrolling still works.
 4. `PersonalInfoComponent`.
 5. `SkillsComponent`: grouped grid, no progress bars.
 6. `ProjectsComponent`: editorial list with hover preview.
@@ -67,11 +75,11 @@ Kept: `@angular/cdk` (BreakpointObserver for `ResponsiveDirective`), `angular-cl
 9. Polish: reduced motion, focus styles, Lighthouse, budget check, remove `boxicons` and the Google Fonts import, deploy.
 
 ## Code conventions
-- Every function gets a docstring of 2-3 lines: what it does, which part of the code produces the result, and an example. Complex functions (Lenis/GSAP sync, 3D render loop, reveal directive) get extra inline comments and a worked example. Trivial ones get a short docstring only.
+- Every function gets a docstring of 2-3 lines: what it does, which part of the code produces the result, and an example. Complex functions (Lenis/GSAP sync, cloth physics step, reveal directive) get extra inline comments and a worked example. Trivial ones get a short docstring only.
 - Small diffs per step, no giant commits.
 
 ## Verification
 - `ng build` (production) passes with no budget errors. Check initial bundle size and the lazy hero chunk size.
-- `ng serve`: check desktop and mobile widths (the `pc` class), keyboard focus, reduced motion on, WebGL disabled.
+- `ng serve`: check desktop and mobile widths (the `pc` class), keyboard focus, reduced motion on.
 - `ng test` passes (update specs for changed components).
 - `npx http-server docs` to smoke-test the built output the way GitHub Pages serves it.

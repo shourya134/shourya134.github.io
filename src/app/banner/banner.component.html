@@ -1,19 +1,25 @@
-<section class="hero" id="about">
-    <canvas #canvas class="scene" aria-hidden="true"></canvas>
-
-    <div class="copy sw-grid">
+<section class="hero" id="top">
+    <div class="inner sw-grid">
         <h1 appReveal>Shourya<br>Sharma</h1>
 
-        <p class="role">Machine learning engineer, data scientist and full-stack developer.</p>
+        <div class="text">
+            <p class="role">Machine learning engineer, data scientist and full-stack developer.</p>
 
-        <p class="intro">
-            Computer Science and Mathematics graduate from the University of Toronto.
-            I research generative AI governance and build the systems that keep it safe.
-        </p>
+            <p class="intro">
+                Computer Science and Mathematics graduate from the University of Toronto.
+                I research generative AI governance and build the systems that keep it safe.
+            </p>
 
-        <div class="links">
-            <a class="primary" href="#contact">Get in touch</a>
-            <a class="secondary" href="https://github.com/shourya134" target="_blank" rel="noopener">GitHub</a>
+            <div class="links">
+                <a class="primary" href="#contact">Get in touch</a>
+                <a class="secondary" href="https://github.com/shourya134" target="_blank" rel="noopener">GitHub</a>
+            </div>
         </div>
+
+        <figure class="toy">
+            <canvas #canvas role="img"
+                aria-label="A hanging cloth simulation. Drag a pointer or finger across it to ripple the fabric."></canvas>
+            <figcaption>Drag across the cloth. A small soft-body simulation.</figcaption>
+        </figure>
     </div>
 </section>

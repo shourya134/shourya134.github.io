@@ -11,6 +11,7 @@ import { RevealDirective } from './directives/reveal.directive';
 import { ContactComponent } from './contact/contact.component';
 import { WorkExpComponent } from './work-exp/work-exp.component';
 import { NavMenuComponent } from './nav-menu/nav-menu.component';
+import { PersonalInfoComponent } from './personal-info/personal-info.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { NavMenuComponent } from './nav-menu/nav-menu.component';
     ContactComponent,
     WorkExpComponent,
     NavMenuComponent,
+    PersonalInfoComponent,
   ],
   imports: [
     BrowserModule

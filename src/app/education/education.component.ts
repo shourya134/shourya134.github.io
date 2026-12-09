@@ -10,8 +10,7 @@ export class EducationComponent {
     {
       institute: "University of Toronto",
       course: 'B.Sc Computer Science And Mathematics',
-      duration: 'Toronto, ON',
-      score: '',
+      location: 'Toronto, ON',
       courses: [
         'Time Series Analysis',
         'Computational Physics',
@@ -35,7 +34,6 @@ export class EducationComponent {
 interface Education {
   institute: string;
   course: string;
-  duration: string;
-  score: string;
+  location: string;
   courses?: string[];
 }
