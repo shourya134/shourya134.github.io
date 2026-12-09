@@ -7,6 +7,7 @@ import { EducationComponent } from './education/education.component';
 import { ProjectsComponent } from './projects/projects.component';
 import { BannerComponent } from './banner/banner.component';
 import { ResponsiveDirective } from './directives/responsive.directive';
+import { RevealDirective } from './directives/reveal.directive';
 import { ContactComponent } from './contact/contact.component';
 import { WorkExpComponent } from './work-exp/work-exp.component';
 import { NavMenuComponent } from './nav-menu/nav-menu.component';
@@ -19,6 +20,7 @@ import { NavMenuComponent } from './nav-menu/nav-menu.component';
     ProjectsComponent,
     BannerComponent,
     ResponsiveDirective,
+    RevealDirective,
     ContactComponent,
     WorkExpComponent,
     NavMenuComponent,

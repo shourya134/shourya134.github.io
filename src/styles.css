@@ -1,6 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 /* Self-hosted variable font for the Swiss redesign (old Google import is removed in the final polish step). */
 @import '@fontsource-variable/instrument-sans';
+/* Lenis required rules (scroll container behaviour). */
+@import 'lenis/dist/lenis.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 * {
