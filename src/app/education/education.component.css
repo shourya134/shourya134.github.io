@@ -1,16 +1,12 @@
 :host { display: block; font-family: var(--sw-font); }
 
-.entry {
-    display: grid;
-    gap: 1rem 2rem;
-    padding-block: 2rem;
-    border-top: 1px solid var(--sw-ink);
-    border-bottom: 1px solid var(--sw-ink);
-}
+.entry { display: grid; gap: 1rem 2rem; padding-block: 2rem; }
+.where, .course { display: block; }
 
 h3 { font-size: var(--sw-step-1); font-weight: 600; letter-spacing: -0.02em; }
 .course { margin-top: 0.25rem; font-weight: 500; }
-.coursework { margin-top: 1.25rem; max-width: 68ch; line-height: 1.55; color: var(--sw-mute); }
+.coursework { padding-bottom: 2rem; max-width: 68ch; line-height: 1.55; color: var(--sw-mute); }
 .label { color: var(--sw-ink); font-weight: 500; }
 
 :host(.pc) .entry { grid-template-columns: 11rem 1fr; }
+:host(.pc) .coursework { padding-left: 13rem; } /* lines up under the title: 11rem column + 2rem gap */

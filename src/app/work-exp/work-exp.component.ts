@@ -8,6 +8,31 @@ import { Component } from '@angular/core';
 export class WorkExpComponent {
   experience_list: experience[] = [
     {
+      company_name: 'Stealth Startup',
+      title: 'Principal Engineer & Founder',
+      duration: 'June 2026 – Present',
+      location: 'India – Remote',
+      technologies: 'Node.js, Express, PostgreSQL, XML, HMAC, Cloudflare, Fly.io',
+      description: [
+        'Architected a full order management system with Node.js, Express, and PostgreSQL for a hardware distribution client, replacing manual, phone-based order-taking with a role-based web app enforcing granular, per-role permissions server-side to match the client’s existing internal structure.',
+        'Switched ledger and voucher writes to Tally’s classic XML import API instead of its JSONEX API, fixing silently broken, unrecoverable ledger records that JSONEX was producing in the client’s accounting system.',
+        'Secured every request between the OMS and the Tally sync connector with HMAC signing and a shared-secret header, then replaced a fire-and-forget sync process with a Postgres-backed retry queue using exponential backoff to recover automatically from failed pushes instead of orders silently never reaching Tally.',
+        'Planned production hosting behind Cloudflare (DNS, SSL, CDN, WAF) with a Fly.io deployment, targeting low-latency delivery for India-based dealers via Fly’s Mumbai region.'
+      ],
+    },
+    {
+      company_name: 'Litcoder',
+      title: 'GenAI Engineer',
+      duration: 'January 2026 – June 2026',
+      location: 'India – Remote',
+      technologies: 'RAG, MongoDB Atlas Vector Search, Ollama, OpenAI, Qwen 2.5',
+      description: [
+        'Built an end-to-end RAG chatbot over code exercises, reviews, scores, and feedback from 10,000+ students, improving student engagement by up to 35% through natural-language semantic search with MongoDB Atlas Vector Search.',
+        'Designed a pluggable provider architecture supporting 3 embedding models and 2 LLM backends (Ollama local and OpenAI cloud), with automatic fallback and local Qwen 2.5 GPU inference to eliminate per-request cloud-model costs for eligible workloads.',
+        'Engineered a fault-tolerant LMS scraper with automatic re-authentication on token expiry (approximately every 58 requests), resumable state persistence, and base64 payload decoding, automating submission-data collection with zero manual intervention.'
+      ],
+    },
+    {
       company_name: 'Victoria University Emerging Technologies and the Arts Lab',
       title: 'Research Assistant (Machine Learning and Data Engineer)',
       duration: 'October 2022 – Present',

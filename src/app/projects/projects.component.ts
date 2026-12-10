@@ -8,6 +8,28 @@ import { Component } from '@angular/core';
 export class ProjectsComponent {
   projects: Project[] = [
     {
+      title: 'FinTech Governance Agentic System',
+      github: 'https://github.com/shourya134/IIT-agentic-system-design-capstone-project',
+      technologies: 'Python, FastAPI, RAG, Multi-Agent Orchestration, LangChain, CrewAI, AutoGen, ChromaDB, SentenceTransformers',
+      description: [
+        'Built a FastAPI-based loan-support agentic system using RAG, multi-agent orchestration, memory, guardrails, caching, and an independent response-review stage for governed financial-services workflows.',
+        'Evaluated fixed-window and sentence-based chunking on labelled retrieval queries using precision and recall, selecting the stronger retrieval configuration based on measured performance.',
+        'Implemented calibrated retrieval abstention using embedding-similarity cutoff, enabling evidence-based “I don’t know” responses when the knowledge base lacked sufficient evidence.',
+        'Added governance controls including scoped tool access, token-budget limits, deterministic execution paths, and unit-tested service behaviour.'
+      ],
+    },
+    {
+      title: 'Sarcasm Detection',
+      github: 'https://github.com/shourya134/Sarcasm-detection',
+      technologies: 'Semantic Classification, Logistic Regression, Grid Search',
+      description: [
+        'Raised F1 from 0.770 to 0.830 by isolating punctuation handling as a variable within a versioned pipeline, enabling direct comparison between preprocessing strategies.',
+        'Corrected a hidden evaluation bias by uncovering 99.6 percent train/test duplication and resolving it through deduplication and stratified re-splitting.',
+        'Identified regularization and penalty type as the dominant performance drivers through cross-validated grid search across the full preprocessing and modeling pipeline.',
+        'Quantified the model’s practical trustworthiness by pairing calibration analysis with bootstrap confidence intervals, revealing how reliable its predicted probabilities were at each threshold.'
+      ],
+    },
+    {
       title: 'Projective Dynamics Implementation',
       technologies: 'Finite Element Method, Object Oriented Programming, Python',
       description: [
@@ -65,6 +87,7 @@ export class ProjectsComponent {
 }
 interface Project {
   title: string;
+  github?: string;
   technologies: string;
   description: string[];
 }

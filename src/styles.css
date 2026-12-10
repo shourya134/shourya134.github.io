@@ -90,6 +90,46 @@ a { color: inherit; }
 }
 .pc .sw-section .sw-body { grid-column: 5 / span 8; }
 
+/* Expandable row (Work, Projects, Education): a <details class="sw-row"> with a plus / minus. */
+.sw-row { border-top: 1px solid var(--sw-ink); }
+.sw-body > .sw-row:last-child, .sw-body > li:last-child > .sw-row { border-bottom: 1px solid var(--sw-ink); }
+
+.sw-row > summary {
+    position: relative;
+    padding-right: 2.5rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.sw-row > summary::-webkit-details-marker { display: none; }
+
+/* Plus / minus drawn with two bars: the vertical one collapses when the row is open. */
+.sw-row > summary::before, .sw-row > summary::after {
+    content: '';
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    width: 1rem;
+    height: 2px;
+    background: var(--sw-ink);
+    transition: transform 0.25s ease, background 0.2s;
+}
+
+.sw-row > summary::after { transform: rotate(90deg); }
+.sw-row[open] > summary::after { transform: rotate(0); }
+.sw-row > summary:hover::before, .sw-row > summary:hover::after { background: var(--sw-signal); }
+
+/* Rows slide open and closed. Browsers without `interpolate-size` just open instantly. */
+@media (prefers-reduced-motion: no-preference) {
+    .sw-row { interpolate-size: allow-keywords; }
+    .sw-row::details-content {
+        height: 0;
+        overflow: clip;
+        transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+    .sw-row[open]::details-content { height: auto; }
+}
+
 /* Muted small text and the inline "label: value" pattern */
 .sw-mute { color: var(--sw-mute); }
 

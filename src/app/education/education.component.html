@@ -3,19 +3,20 @@
         <h2 class="sw-title">Education</h2>
 
         <div class="sw-body list">
-            <article class="entry" *ngFor="let education of educationList">
-                <p class="where sw-mute">{{ education.location }}</p>
+            <details class="sw-row" *ngFor="let education of educationList">
+                <summary class="entry">
+                    <span class="where sw-mute">{{ education.duration }}<br>{{ education.location }}</span>
+                    <span>
+                        <h3>{{ education.institute }}</h3>
+                        <span class="course">{{ education.course }}</span>
+                    </span>
+                </summary>
 
-                <div class="what">
-                    <h3>{{ education.institute }}</h3>
-                    <p class="course">{{ education.course }}</p>
-
-                    <p class="coursework" *ngIf="education.courses?.length">
-                        <span class="label">Relevant coursework:</span>
-                        {{ education.courses!.join(', ') }}
-                    </p>
-                </div>
-            </article>
+                <p class="coursework" *ngIf="education.courses?.length">
+                    <span class="label">Relevant coursework:</span>
+                    {{ education.courses!.join(', ') }}
+                </p>
+            </details>
         </div>
     </div>
 </section>

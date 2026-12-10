@@ -2,23 +2,18 @@
 
 .jobs { margin: 0; padding: 0; list-style: none; }
 
-.job {
-    display: grid;
-    gap: 1rem 2rem;
-    padding-block: 2rem;
-    border-top: 1px solid var(--sw-ink);
-}
-
-.job:last-child { border-bottom: 1px solid var(--sw-ink); }
+.job { display: grid; gap: 1rem 2rem; padding-block: 2rem; }
 
 .when { font-size: 0.9375rem; }
+
+.when, .company { display: block; }
 
 h3 { font-size: var(--sw-step-1); font-weight: 600; letter-spacing: -0.02em; }
 
 .company { margin-top: 0.25rem; font-weight: 500; }
 
 .points {
-    margin: 1.25rem 0;
+    margin: 0 0 1.25rem;
     padding-left: 1.1rem;
     list-style: disc;
     display: grid;
@@ -32,4 +27,7 @@ h3 { font-size: var(--sw-step-1); font-weight: 600; letter-spacing: -0.02em; }
 .tech { font-size: 0.9375rem; max-width: 68ch; }
 .label { color: var(--sw-ink); font-weight: 500; }
 
+.more { padding-bottom: 2rem; }
+
 :host(.pc) .job { grid-template-columns: 11rem 1fr; }
+:host(.pc) .more { padding-left: 13rem; } /* lines up under the title: 11rem column + 2rem gap */

@@ -1,35 +1,6 @@
 :host { display: block; font-family: var(--sw-font); }
 
-.project { border-top: 1px solid var(--sw-ink); }
-.project:last-child { border-bottom: 1px solid var(--sw-ink); }
-
-summary {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 1.5rem;
-    padding-right: 2.5rem;
-    position: relative;
-    cursor: pointer;
-    list-style: none;
-}
-
-summary::-webkit-details-marker { display: none; }
-
-/* Plus / minus drawn with two bars: the vertical one collapses when the row is open. */
-summary::before, summary::after {
-    content: '';
-    position: absolute;
-    right: 0.4rem;
-    top: 50%;
-    width: 1rem;
-    height: 2px;
-    background: var(--sw-ink);
-    transition: transform 0.25s ease, background 0.2s;
-}
-
-summary::after { transform: rotate(90deg); }
-.project[open] summary::after { transform: rotate(0); }
-summary:hover::before, summary:hover::after { background: var(--sw-signal); }
+summary { display: grid; gap: 0.25rem; padding-block: 1.5rem; }
 
 .name { font-size: var(--sw-step-1); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .tech { font-size: 0.9375rem; }
@@ -44,5 +15,8 @@ summary:hover::before, summary:hover::after { background: var(--sw-signal); }
     line-height: 1.55;
     overflow-wrap: anywhere; /* long URLs in descriptions must not overflow phones */
 }
+
+.repo { display: inline-block; margin-bottom: 1.75rem; font-weight: 500; }
+.repo:hover { color: var(--sw-signal); }
 
 .points li::marker { color: var(--sw-signal); }

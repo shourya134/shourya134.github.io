@@ -4,7 +4,7 @@
 
         <div class="sw-body list">
             <!-- Native <details>: keyboard and screen-reader friendly, no JavaScript needed. -->
-            <details class="project" *ngFor="let project of projects">
+            <details class="sw-row" *ngFor="let project of projects">
                 <summary>
                     <span class="name">{{ project.title }}</span>
                     <span class="tech sw-mute">{{ getTechnologies(project.technologies).join(', ') }}</span>
@@ -12,6 +12,7 @@
                 <ul class="points">
                     <li *ngFor="let line of project.description">{{ line }}</li>
                 </ul>
+                <a class="repo" *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener">View on GitHub</a>
             </details>
         </div>
     </div>

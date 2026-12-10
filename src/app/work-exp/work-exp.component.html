@@ -4,19 +4,24 @@
 
         <!-- A real sequence: newest first, so an ordered list. -->
         <ol class="sw-body jobs">
-            <li class="job" *ngFor="let experience of experience_list">
-                <p class="when sw-mute">{{ experience.duration }}<br>{{ experience.location }}</p>
+            <li *ngFor="let experience of experience_list">
+                <details class="sw-row">
+                    <summary class="job">
+                        <span class="when sw-mute">{{ experience.duration }}<br>{{ experience.location }}</span>
+                        <span>
+                            <h3>{{ experience.title }}</h3>
+                            <span class="company">{{ experience.company_name }}</span>
+                        </span>
+                    </summary>
 
-                <div class="what">
-                    <h3>{{ experience.title }}</h3>
-                    <p class="company">{{ experience.company_name }}</p>
+                    <div class="more">
+                        <ul class="points">
+                            <li *ngFor="let desc of experience.description">{{ desc }}</li>
+                        </ul>
 
-                    <ul class="points">
-                        <li *ngFor="let desc of experience.description">{{ desc }}</li>
-                    </ul>
-
-                    <p class="tech sw-mute"><span class="label">Technologies:</span> {{ experience.technologies }}</p>
-                </div>
+                        <p class="tech sw-mute"><span class="label">Technologies:</span> {{ experience.technologies }}</p>
+                    </div>
+                </details>
             </li>
         </ol>
     </div>
