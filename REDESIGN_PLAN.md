@@ -28,6 +28,7 @@ The site is an Angular 15 single-page portfolio (stacked components, no routing,
 | Fix the directive's leak with `takeUntil` / `DestroyRef` | Subscription stored and unsubscribed in `ngOnDestroy` | `DestroyRef` does not exist in Angular 15 |
 | Hover-preview project list | Native `<details>` rows | Accessible, no JavaScript |
 | Icon replacements (inline SVG) | No icons at all | The text-only design did not need them |
+| Lenis smooth scrolling | Removed; native scrolling plus CSS `scroll-behavior: smooth` | Trackpads felt choppy: Lenis eased on top of the OS momentum |
 | Phone numbers in contact | Removed | Decided: show email, LinkedIn and GitHub only |
 
 ## Page structure (same order in the page and the nav)
@@ -42,7 +43,7 @@ The site is an Angular 15 single-page portfolio (stacked components, no routing,
 | Contact and footer (inverted black section) | `ContactComponent` | `contact` |
 
 ## Dependencies
-Added: `gsap` (ScrollTrigger included), `lenis`, `@fontsource-variable/instrument-sans`.
+Added: `gsap` (ScrollTrigger included), `@fontsource-variable/instrument-sans`.
 
 Removed: `@angular/router`, `@angular/animations`, `boxicons`, `three`, `@types/three`; `app-routing.module.ts`, `make-responsive.directive.*` (unused stub), `hero-scene.ts`.
 
@@ -52,11 +53,11 @@ Kept: `@angular/cdk` (`BreakpointObserver`), `angular-cli-ghpages`, Karma/Jasmin
 - Colours: paper `#EFEFEC`, ink `#000000`, mute `#66665F` (5.2:1 on paper), signal `#FF3B00` (the single accent).
 - Type: Instrument Sans Variable (self-hosted). Fluid scale `--sw-step-0` to `--sw-step-3`.
 - Layout: 12-column `.sw-grid`, `--sw-gutter`, `--sw-margin`. Shared `.sw-section`, `.sw-title` (sticky on desktop) and `.sw-body` classes.
-- Nav: `--sw-nav-h: clamp(3.5rem, 7vh, 5rem)`. Every `[id]` gets `scroll-margin-top: calc(var(--sw-nav-h) - 1px)`, so anchors stop flush under the bar (Lenis reads it too).
+- Nav: `--sw-nav-h: clamp(3.5rem, 7vh, 5rem)`. Every `[id]` gets `scroll-margin-top: calc(var(--sw-nav-h) - 1px)`, so anchors stop flush under the bar.
 - Focus: visible 2px signal outline. `prefers-reduced-motion` shortens transitions globally.
 
 ## How the main pieces work
-- **`ScrollService`**: Lenis smooth scroll driven by GSAP's ticker (lag smoothing off), ScrollTrigger updated on each Lenis scroll, all outside `NgZone`. `setPaused()` freezes scrolling while the mobile menu is open. Skipped under reduced motion.
+- **`ScrollService`**: scrolling is native. Exposes `reducedMotion`, and `setPaused()` locks the body while the mobile menu is open. `#id` links are smoothed by CSS, except under reduced motion.
 - **`RevealDirective` (`appReveal`)**: clip-path wipe once when an element reaches 85% of the viewport. Used only on the hero name and the contact email.
 - **Nav**: fixed bar; sliding underline (CSS variables `--x` / `--w`); scroll-spy via `IntersectionObserver` (band 40% from the top); mobile text toggle with a full-screen overlay, Escape closes it.
 - **Curtain (`banner/cloth-toy.ts`)**: Verlet cloth, about 28px node spacing, pinned along the top. Drawn in white on a canvas above the text with `mix-blend-mode: difference`: pale page becomes dark fabric, black text becomes light. Folds are shaded by how squeezed each cell is. Idle motion is two travelling sine waves. The canvas ignores the pointer; listeners are on the hero, so links stay clickable and page scrolling is unaffected. It overhangs the screen sides so its edges never show, pauses off-screen, and renders one still frame under reduced motion.
@@ -65,7 +66,7 @@ Kept: `@angular/cdk` (`BreakpointObserver`), `angular-cli-ghpages`, Karma/Jasmin
 ## Constraints and risks
 - Local Node is v24 while Angular CLI 15.1 supports 14/16/18. Builds and tests work, but `ng build` and `ng test` do not exit after finishing (they idle until killed). If this causes trouble, use Node 18.
 - Bundle budget: initial 500kb warn / 1mb error. Currently about 324 kB (101 kB transferred), no lazy chunks.
-- A phone finger drag over the hero scrolls the page, so touch gets taps (poke) and the idle waves but not brushing.
+- On phones, vertical drags over the hero scroll the page; sideways drags brush the curtain and taps poke it.
 - `docs/` is not rebuilt during development. Only `ng build` or `ng deploy` updates the live site.
 - `<base href="/">` is correct for a user site (`shourya134.github.io`); assets use relative paths.
 
@@ -77,7 +78,7 @@ Kept: `@angular/cdk` (`BreakpointObserver`), `angular-cli-ghpages`, Karma/Jasmin
 - Lighthouse and a real-phone check have not been run.
 
 ## Code conventions
-- Every function has a docstring of 2-3 lines: what it does, which part of the code produces the result, and an example. Complex functions (Lenis/GSAP sync, cloth step, reveal directive, scroll-spy) get extra inline comments and a worked example. Trivial ones get a short docstring only.
+- Every function has a docstring of 2-3 lines: what it does, which part of the code produces the result, and an example. Complex functions (cloth step, reveal directive, scroll-spy) get extra inline comments and a worked example. Trivial ones get a short docstring only.
 - Small diffs per step; no giant commits.
 
 ## Verification

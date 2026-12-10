@@ -1,18 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { ScrollService } from './services/scroll.service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit {
+export class AppComponent {
   title = 'my-app';
-
-  constructor(private scroll: ScrollService) {}
-
-  /** Starts smooth scrolling for the whole page. */
-  ngOnInit(): void {
-    this.scroll.init();
-  }
 }

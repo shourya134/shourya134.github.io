@@ -1,7 +1,5 @@
 /* Global styles: reset, Swiss editorial design tokens, and the few classes every section shares. */
 @import '@fontsource-variable/instrument-sans';
-/* Lenis required rules (scroll container behaviour). */
-@import 'lenis/dist/lenis.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -28,6 +26,11 @@
     --sw-margin: clamp(1.25rem, 4vw, 4rem);
 }
 
+/* Smooth jumps for in-page `#id` links. All other scrolling stays native. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
 body {
     font-family: var(--sw-font);
     background: var(--sw-paper);
@@ -49,8 +52,7 @@ a { color: inherit; }
 }
 
 /* Anchored sections stop flush under the fixed nav. The 1px overlap hides the section's own top rule
-   beneath the nav's bottom rule, so they read as one line. Lenis reads scroll-margin-top, so smooth
-   scrolling lands in the same place as native anchors. */
+   beneath the nav's bottom rule, so they read as one line. */
 [id] {
     scroll-margin-top: calc(var(--sw-nav-h) - 1px);
 }
