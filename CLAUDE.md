@@ -57,7 +57,7 @@ The app uses a **single-page, component-based architecture** with all sections r
 
 **Component Layout** (in order of appearance):
 1. `NavMenuComponent` - Fixed solid nav bar with scroll-spy underline and a mobile overlay menu
-2. `BannerComponent` - Hero (`#top`) with the interactive cloth simulation (`cloth-toy.ts`)
+2. `BannerComponent` - Hero (`#top`) with a 3D contour-field backdrop that follows the cursor (`backdrop.ts`)
 3. `PersonalInfoComponent` - About (`#about`)
 4. `SkillsComponent` - Grouped skills (`#skills`)
 5. `WorkExpComponent` - Work experience (`#wrk-exp`)
@@ -87,7 +87,7 @@ When modifying components, ensure responsive behavior is preserved by:
 
 - **Angular 15.1** with TypeScript 4.9
 - **Angular CDK 15.1** for layout utilities (BreakpointObserver)
-- **GSAP + ScrollTrigger** for scroll-driven motion, **Lenis** for smooth scrolling (both wired in `ScrollService`, outside `NgZone`)
+- **GSAP + ScrollTrigger** for scroll-driven motion; scrolling itself is native (CSS `scroll-behavior` smooths `#id` links)
 - **Instrument Sans** variable font, self-hosted through `@fontsource-variable/instrument-sans`
 - No icon library: the design uses text only
 - Design tokens (`--sw-*` colours, type scale, 12-column grid, nav height) live in `src/styles.css`; sections share the `.sw-section` / `.sw-grid` classes
@@ -109,4 +109,4 @@ When modifying components, ensure responsive behavior is preserved by:
 
 ## Testing note
 
-`ng test` needs a Chromium browser. If Chrome is not installed, point Karma at Edge: `CHROME_BIN="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" ng test --watch=false --browsers=ChromeHeadless`.
+Use `npm run test:ci` to run the tests once: `ng test` stays running on newer Node, while this exits with 0 (passed), 1 (failed) or 2 (no result in 3 minutes). It needs a Chromium browser and falls back to Edge; set `CHROME_BIN` to use another.

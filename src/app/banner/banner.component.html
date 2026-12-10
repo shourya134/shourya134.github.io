@@ -17,11 +17,11 @@
         </div>
 
         <p class="hint">
-            <span class="fine">Move your cursor through the curtain.</span>
-            <span class="coarse">Swipe sideways across the curtain, or tap it.</span>
+            <span class="fine">Move your cursor over the field.</span>
+            <span class="coarse">Touch the field and drag sideways.</span>
         </p>
     </div>
 
-    <!-- Drawn above the text: its blend mode flips the text colour wherever the fabric passes over it. -->
-    <canvas #canvas class="curtain" aria-hidden="true"></canvas>
+    <!-- Drawn behind the text. -->
+    <canvas #canvas class="backdrop" aria-hidden="true"></canvas>
 </section>
